@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombhabona ICT Lab - Typing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>⌨️ Sombhabona ICT Lab Typing Game</h1>
+            <nav id="mainNav">
+                <button onclick="showSection('home')">🏠 Home</button>
+                <button onclick="showSection('game')">🎮 Play Game</button>
+                <button onclick="showSection('leaderboard')">🏆 Leaderboard</button>
+                <button onclick="showSection('profile')">👤 Profile</button>
+                <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+            </nav>
+        </header>
+
+        <!-- Auth Section -->
+        <section id="authSection">
+            <div class="auth-container">
+                <div id="loginForm" class="auth-form">
+                    <h2>🔐 Login</h2>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button onclick="login()">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="toggleAuth()">Sign Up</a></p>
+                </div>
+                <div id="signupForm" class="auth-form" style="display: none;">
+                    <h2>📝 Sign Up</h2>
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <button onclick="signup()">Sign Up</button>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Section -->
+        <section id="homeSection" style="display: none;">
+            <div class="home-content">
+                <h2>Welcome to Sombhabona ICT Lab Typing Game!</h2>
+                <div class="game-info">
+                    <div class="info-card">
+                        <h3>🎯 Objective</h3>
+                        <p>Test your typing speed and accuracy. Complete as many words as possible within the time limit.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📊 Levels</h3>
+                        <p>Choose from 10 difficulty levels. Higher levels have longer and more complex words.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🏆 Scoring</h3>
+                        <p>Earn points based on accuracy and speed. Compete with other players on the leaderboard!</p>
+                    </div>
+                </div>
+                <button class="start-btn" onclick="startGame()">🚀 Start Playing</button>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="gameSection" style="display: none;">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-stat">
+                        <span class="stat-label">⏱️ Time:</span>
+                        <span id="timer">60</span>s
+                    </div>
+                    <div class="game-stat">
+                        <span class="stat-label">📊 Level:</span>
+                        <select id="difficultySelect" onchange="changeDifficulty()">
+                            <option value="1">Level 1 - Beginner</option>
+                            <option value="2">Level 2 - Easy</option>
+                            <option value="3">Level 3 - Easy+</option>
+                            <option value="4">Level 4 - Medium</option>
+                            <option value="5">Level 5 - Medium+</option>
+                            <option value="6">Level 6 - Hard</option>
+                            <option value="7">Level 7 - Hard+</option>
+                            <option value="8">Level 8 - Expert</option>
+                            <option value="9">Level 9 - Expert+</option>
+                            <option value="10">Level 10 - Master</option>
+                        </select>
+                    </div>
+                    <div class="game-stat">
+                        <span class="stat-label">⭐ Score:</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="game-stat">
+                        <span class="stat-label">🎯 Accuracy:</span>
+                        <span id="accuracy">100%</span>
+                    </div>
+                </div>
+                
+                <div class="word-display">
+                    <div id="currentWord" class="current-word"></div>
+                    <input type="text" id="wordInput" class="word-input" placeholder="Type the word here..." autocomplete="off">
+                </div>
+                
+                <div class="game-progress">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="wordsCompleted">Words: 0</span>
+                </div>
+
+                <div class="game-controls">
+                    <button id="startGameBtn" onclick="startGame()">▶️ Start Game</button>
+                    <button id="pauseGameBtn" onclick="pauseGame()" style="display: none;">⏸️ Pause</button>
+                    <button onclick="resetGame()">🔄 Reset</button>
+                </div>
+
+                <!-- Results Panel -->
+                <div id="resultsPanel" class="results-panel" style="display: none;">
+                    <h3>🎉 Game Results</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Final Score:</span>
+                            <span id="finalScore" class="result-value">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Words Completed:</span>
+                            <span id="wordsCompletedResult" class="result-value">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Accuracy:</span>
+                            <span id="accuracyResult" class="result-value">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">WPM:</span>
+                            <span id="wpmResult" class="result-value">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Level Completed:</span>
+                            <span id="levelCompleted" class="result-value">1</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Performance:</span>
+                            <span id="performanceResult" class="result-value">0</span>
+                        </div>
+                    </div>
+                    <button onclick="saveResult()">💾 Save Result</button>
+                    <button onclick="playAgain()">🔄 Play Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboardSection" style="display: none;">
+            <div class="leaderboard-container">
+                <h2>🏆 Leaderboard</h2>
+                <div class="leaderboard-filters">
+                    <select id="leaderboardFilter" onchange="filterLeaderboard()">
+                        <option value="all">All Levels</option>
+                        <option value="1">Level 1</option>
+                        <option value="2">Level 2</option>
+                        <option value="3">Level 3</option>
+                        <option value="4">Level 4</option>
+                        <option value="5">Level 5</option>
+                        <option value="6">Level 6</option>
+                        <option value="7">Level 7</option>
+                        <option value="8">Level 8</option>
+                        <option value="9">Level 9</option>
+                        <option value="10">Level 10</option>
+                    </select>
+                </div>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Level</th>
+                            <th>Score</th>
+                            <th>Accuracy</th>
+                            <th>WPM</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profileSection" style="display: none;">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <span id="profileInitial">U</span>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">User Name</h2>
+                        <p id="profileEmail">user@example.com</p>
+                        <p id="profileJoined">Joined: -</p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <h3>📊 Overall Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-number" id="totalGames">0</span>
+                            <span class="stat-text">Games Played</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="totalScore">0</span>
+                            <span class="stat-text">Total Score</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="avgAccuracy">0%</span>
+                            <span class="stat-text">Avg Accuracy</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="maxWpm">0</span>
+                            <span class="stat-text">Max WPM</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="highestLevel">1</span>
+                            <span class="stat-text">Highest Level</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="avgPerformance">0</span>
+                            <span class="stat-text">Avg Performance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-performance">
+                    <h3>📈 Performance by Level (1-10)</h3>
+                    <div class="performance-bars" id="performanceBars">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="profile-recent">
+                    <h3>🕐 Recent Games</h3>
+                    <table class="recent-games-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Level</th>
+                                <th>Score</th>
+                                <th>Accuracy</th>
+                                <th>WPM</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentGamesBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="profile-actions">
+                    <button onclick="showSection('game')">🎮 Play Game</button>
+                    <button onclick="clearProfileData()" class="danger-btn">🗑️ Clear Data</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 Sombhabona ICT Lab - Typing Game</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
